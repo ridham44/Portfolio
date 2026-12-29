@@ -106,11 +106,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero__line { display: block; max-width: 15em; margin-top: 1.4rem; font-size: clamp(1.85rem, 3vw, 2.6rem); }
 .hero__lead { max-width: 31rem; margin-top: 0.75rem; font-size: 1.0625rem; color: var(--soft); text-wrap: pretty; }
 .hero .actions { margin-top: 1.4rem; }
-.hero__code { position: absolute; top: clamp(1.75rem, 5vh, 3.5rem); right: 1.5rem; padding-left: 1.1rem; border-left: 1px solid var(--line-strong); font: 400 0.9rem/1.55 var(--mono); color: var(--note); }
-/* Sits beside the signature: page padding + signature width + gap. */
-.hero__photo { position: absolute; top: calc(clamp(1.75rem, 5vh, 3.5rem) - 1rem); left: calc(1.5rem + 290px + 2.5rem); width: 96px; padding: 4px; }
+.hero__side { position: absolute; top: clamp(1.75rem, 5vh, 3.5rem); right: 1.5rem; display: flex; gap: 2rem; align-items: flex-start; }
+.hero__code { padding-left: 1.1rem; border-left: 1px solid var(--line-strong); font: 400 0.9rem/1.55 var(--mono); color: var(--note); }
+/* Shorter screens get a smaller photo, so it stays clear of the car. */
+.hero__photo { display: block; width: clamp(140px, 27vh, 190px); padding: 5px; }
 .hero__line > span { display: inline-block; white-space: pre; }
-.hero__photo img { width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
+.hero__photo img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
 .hero .scene { position: absolute; inset: auto 0 0; }
 
 /* ── Tech strip ── */
@@ -445,7 +446,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
     .hero .btn { padding-inline: 1rem; }
     .signature { width: min(240px, calc(100% - 112px)); margin-bottom: 1.25rem; }
     .hero__line { margin-top: 0.75rem; }
-    .hero__photo { top: clamp(1.75rem, 5vh, 3.5rem); left: auto; right: 1.25rem; width: 90px; }
+    .hero__side { right: 1.25rem; }
+    .hero__photo { width: 90px; padding: 4px; }
     .hero__photo img { aspect-ratio: 1; object-fit: cover; object-position: top; }
     .notfound { overflow: hidden; }
     .sheets, .certs { grid-template-columns: 1fr; }

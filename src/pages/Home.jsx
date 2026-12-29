@@ -7,6 +7,7 @@ import Scene from '../components/Scene'
 import ProjectSheet from '../components/ProjectSheet'
 import SkillIcon from '../components/SkillIcon'
 import portrait from '../assets/portrait.webp'
+import portraitTall from '../assets/portrait-tall.webp'
 import resumePdf from '../assets/RidhamPatelResume.pdf'
 
 const headline = 'I build AI voice agents and the full‑stack products around them.'
@@ -35,12 +36,17 @@ export default function Home() {
             <Link to="/projects" className="btn btn--solid">See projects <ArrowRight size={17} /></Link>
             <a href={resumePdf} download="Ridham-Patel-Resume.pdf" className="btn">Download CV <Download size={17} /></a>
           </div>
-          <div className="sheet hero__photo"><img src={portrait} alt="Ridham Patel" width="280" height="350" /></div>
-          <pre className="hero__code" aria-hidden="true">{`while (learning) {
+          <div className="hero__side">
+            <picture className="sheet hero__photo">
+              <source media="(max-width: 720px)" srcSet={portrait} />
+              <img src={portraitTall} alt="Ridham Patel" width="400" height="600" />
+            </picture>
+            <pre className="hero__code" aria-hidden="true">{`while (learning) {
   build();
   improve();
   explore();
 }`}</pre>
+          </div>
         </div>
         <Scene />
       </section>
