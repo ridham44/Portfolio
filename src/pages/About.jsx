@@ -2,6 +2,8 @@ import { ArrowUpRight } from 'lucide-react';
 import { education, experience, personalInfo, skillGroups } from '../data/resumeData';
 import { certificates } from '../data/certificate';
 import { issuerLogos } from '../data/issuerLogos';
+import Reveal from '../components/Reveal';
+import VoiceLoop from '../components/VoiceLoop';
 import SkillIcon from '../components/SkillIcon';
 import webearlLogo from '../assets/webearl logo.png';
 import chplLogo from '../assets/chpl logo.png';
@@ -28,16 +30,19 @@ function Point({ text }) {
 export default function About() {
     return (
         <div className="wrap page">
-            <header>
-                <h1>About me</h1>
-                <p className="lead">{personalInfo.bio}</p>
-            </header>
+            <div className="about__top">
+                <Reveal as="header">
+                    <h1>About me</h1>
+                    <p className="lead">{personalInfo.bio}</p>
+                </Reveal>
+                <Reveal as="aside" className="sheet voice" delay={150}><VoiceLoop /></Reveal>
+            </div>
 
             <section className="section">
                 <h2>Experience</h2>
                 <ol className="timeline">
                     {experience.map((job) => (
-                        <li key={job.company} className={job.current ? 'is-current' : ''}>
+                        <Reveal as="li" key={job.company} className={job.current ? 'is-current' : ''}>
                             <p className="timeline__when note">{job.period}</p>
                             <div>
                                 <div className="timeline__head">
@@ -46,7 +51,7 @@ export default function About() {
                                 </div>
                                 <ul className="points">{job.points.map((pt) => <Point key={pt} text={pt} />)}</ul>
                             </div>
-                        </li>
+                        </Reveal>
                     ))}
                 </ol>
             </section>
@@ -54,35 +59,35 @@ export default function About() {
             <section className="section">
                 <h2>Skills</h2>
                 {skillGroups.map((g) => (
-                    <div key={g.category} className="skills">
+                    <Reveal key={g.category} className="skills stagger">
                         <h3>{g.category}</h3>
-                        <ul>{g.skills.map((s) => <li key={s}><SkillIcon name={s} size={26} /><span>{s}</span></li>)}</ul>
-                    </div>
+                        <ul>{g.skills.map((s, i) => <li key={s} style={{ '--i': i }}><SkillIcon name={s} size={26} /><span>{s}</span></li>)}</ul>
+                    </Reveal>
                 ))}
             </section>
 
             <section className="section">
                 <h2>Education</h2>
                 {education.map((edu) => (
-                    <div key={edu.degree} className="sheet edu">
+                    <Reveal key={edu.degree} className="sheet edu">
                         <Logo name={edu.institution} />
                         <div><h3>{edu.degree}</h3><p>{edu.institution}</p><p className="note">{edu.period}</p></div>
                         <p className="edu__gpa"><strong>{edu.gpa.split(' ')[0]}</strong> CGPA out of 10</p>
-                    </div>
+                    </Reveal>
                 ))}
             </section>
 
             <section className="section">
                 <h2>Certificates</h2>
                 <ul className="certs">
-                    {certificates.map((c) => (
-                        <li key={c.name}>
+                    {certificates.map((c, i) => (
+                        <Reveal as="li" key={c.name} delay={(i % 2) * 70}>
                             <a href={c.link} target="_blank" rel="noopener noreferrer">
                                 <img src={issuerLogos[c.issuer]} alt="" width="64" height="44" loading="lazy" />
                                 <span className="certs__text"><strong>{c.name}</strong><span>{c.issuer}</span></span>
                                 <ArrowUpRight size={18} aria-hidden="true" />
                             </a>
-                        </li>
+                        </Reveal>
                     ))}
                 </ul>
             </section>

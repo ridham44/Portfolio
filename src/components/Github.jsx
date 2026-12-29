@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
 import { ArrowUpRight } from 'lucide-react';
+import Reveal from './Reveal';
+import CountUp from './CountUp';
 import { personalInfo } from '../data/resumeData';
 
 const USER = 'ridham44';
@@ -46,22 +48,22 @@ export default function GithubSection() {
 
     return (
         <section className="section github">
-            <div className="section__head">
+            <Reveal className="section__head">
                 <h2>GitHub activity</h2>
                 <a className="text-link" href={personalInfo.github} target="_blank" rel="noopener noreferrer">View my profile <ArrowUpRight size={16} /></a>
-            </div>
-            <div className="sheet github__calendar">
+            </Reveal>
+            <Reveal className="sheet github__calendar" delay={90}>
                 <GitHubCalendar username={USER} colorScheme="light" theme={calendarTheme} />
-            </div>
+            </Reveal>
             {repos.length > 0 && (
-                <div className="github__row">
-                    <ul className="figures">{figures.map(([n, label]) => <li key={label}><strong>{n}</strong> {label}</li>)}</ul>
+                <Reveal className="github__row">
+                    <ul className="figures">{figures.map(([n, label]) => <li key={label}><CountUp value={n} /> {label}</li>)}</ul>
                     <ul className="langs" aria-label="Most used languages by repository">
-                        {languages.map((l) => (
-                            <li key={l.name}><span>{l.name}</span><i style={{ '--w': `${l.percent}%` }} /><span>{l.percent}%</span></li>
+                        {languages.map((l, i) => (
+                            <li key={l.name}><span>{l.name}</span><i style={{ '--w': l.percent / 100, '--i': i }} /><span>{l.percent}%</span></li>
                         ))}
                     </ul>
-                </div>
+                </Reveal>
             )}
         </section>
     );

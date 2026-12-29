@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Scene from '../components/Scene'
 
 export default function NotFound() {
   return (
@@ -9,7 +10,7 @@ export default function NotFound() {
         <Link to="/" className="btn btn--solid">Go to home</Link>
         <Link to="/projects" className="btn">See projects</Link>
       </div>
-      <div className="scene" aria-hidden="true" />
+      <Scene />
     </div>
   )
 }

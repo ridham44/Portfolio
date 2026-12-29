@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
+import LocalTime from '../components/LocalTime';
+import Reveal from '../components/Reveal';
 import { personalInfo } from '../data/resumeData';
 
 // ── Fill these in from your EmailJS dashboard ──
@@ -94,15 +96,16 @@ export default function Contact() {
 
     return (
         <div className="wrap page">
-            <header>
+            <Reveal as="header">
                 <h1>Contact</h1>
                 <p className="lead">Hiring, a project or a question: send a message and I’ll reply by email.</p>
-            </header>
+            </Reveal>
 
             <div className="contact">
-                <div className="sheet contact__form">
+                <Reveal className="sheet contact__form" delay={80}>
                     {status === 'sent' ? (
                         <div role="status">
+                            <svg className="tick" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1" /><path d="m15 25 6.500 6.500L34 18" pathLength="1" /></svg>
                             <h2>Message sent</h2>
                             <p>Thanks for reaching out. I’ll get back to you soon.</p>
                             <button type="button" className="btn" onClick={() => setStatus('idle')}>Send another</button>
@@ -126,20 +129,23 @@ export default function Contact() {
                             </button>
                         </form>
                     )}
-                </div>
+                </Reveal>
 
-                <dl className="titleblock">
-                    {contactItems.map(({ icon, label, value, href }) => (
-                        <div key={label}>
-                            <dt>{icon}{label}</dt>
-                            <dd>
-                                {href ? (
-                                    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{value}</a>
-                                ) : value}
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
+                <div className="contact__side">
+                    <Reveal as="dl" className="titleblock" delay={170}>
+                        {contactItems.map(({ icon, label, value, href }) => (
+                            <div key={label}>
+                                <dt>{icon}{label}</dt>
+                                <dd>
+                                    {href ? (
+                                        <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{value}</a>
+                                    ) : value}
+                                </dd>
+                            </div>
+                        ))}
+                    </Reveal>
+                    <Reveal className="sheet clock" delay={240}><LocalTime /></Reveal>
+                </div>
             </div>
         </div>
     );

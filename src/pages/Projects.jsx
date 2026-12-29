@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { projects, filterTags, PROJECTS_PER_PAGE } from '../data/resumeData';
+import Reveal from '../components/Reveal';
 import ProjectSheet from '../components/ProjectSheet';
 import GithubSection from '../components/Github';
 
@@ -24,21 +25,22 @@ export default function Projects() {
 
     return (
         <div className="wrap page">
-            <header>
+            <Reveal as="header">
                 <h1>Projects</h1>
                 <p className="lead">AI products, full-stack platforms and websites. The main ones come first.</p>
-            </header>
+            </Reveal>
 
             <GithubSection />
 
-            <div className="filters" role="group" aria-label="Filter projects">
+            <Reveal className="filters" role="group" aria-label="Filter projects">
                 {filterTags.map((tag) => (
                     <button key={tag} type="button" aria-pressed={activeFilter === tag} onClick={() => changeFilter(tag)}>{tag}</button>
                 ))}
-            </div>
+            </Reveal>
 
-            <div ref={listRef} className="sheets sheets--list">
-                {visible.map((p) => <ProjectSheet key={p.id} project={p} number={projects.indexOf(p) + 1} />)}
+            {/* A new key per view replays the entrance when the filter or page changes. */}
+            <div ref={listRef} key={`${activeFilter}-${page}`} className="sheets sheets--list">
+                {visible.map((p, i) => <ProjectSheet key={p.id} delay={(i % 3) * 90} project={p} number={projects.indexOf(p) + 1} />)}
             </div>
 
             {pageCount > 1 && (
