@@ -22,14 +22,12 @@
 /* ── Base ── */
 html { scrollbar-color: var(--line-strong) var(--bg); }
 body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
-/* Blueprint grid and a soft ink wash: this is what the glass panels blur. */
+/* Soft ink wash: this is what the glass panels blur. */
 body::before {
     content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background:
         radial-gradient(38rem 30rem at 88% 18%, rgb(17 17 17 / 0.09), transparent 70%),
-        radial-gradient(34rem 30rem at 6% 78%, rgb(17 17 17 / 0.08), transparent 70%),
-        linear-gradient(rgb(17 17 17 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
-        linear-gradient(90deg, rgb(17 17 17 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px;
+        radial-gradient(34rem 30rem at 6% 78%, rgb(17 17 17 / 0.08), transparent 70%);
 }
 .app { min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
 main { flex: 1; }
@@ -209,15 +207,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .certs a:hover strong { text-decoration: underline; text-underline-offset: 0.25em; }
 
 /* ── Contact ── */
-.contact { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: start; margin-top: 3rem; }
-.contact__form { padding: clamp(1.4rem, 3vw, 2.25rem); }
-.contact form { display: grid; gap: 1.15rem; }
+.contact { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; margin-top: 3rem; }
+.contact__form { display: flex; flex-direction: column; padding: clamp(1.4rem, 3vw, 2.25rem); }
+/* The message box grows so the form ends level with the clock beside it. */
+.contact form { display: flex; flex: 1; flex-direction: column; gap: 1.15rem; }
+.contact form > label:has(textarea) { flex: 1; grid-template-rows: auto 1fr; }
 .contact__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
 .contact label { display: grid; gap: 0.35rem; font-weight: 500; }
 .contact input, .contact textarea { width: 100%; min-height: 46px; padding: 0.6rem 0.8rem; background: var(--bg); border: 1px solid var(--line-strong); font-weight: 400; }
 .contact input:focus, .contact textarea:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
 .contact textarea { resize: vertical; }
-.contact__form .btn { justify-self: start; }
+.contact__form .btn { align-self: flex-start; }
 .contact__form [role='status'] p { margin: 0.6rem 0 1.5rem; }
 .contact__error { padding: 0.75rem 1rem; border-left: 3px solid var(--ink); background: var(--bg); }
 .titleblock { border-color: var(--ink); }
@@ -236,18 +236,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .notfound .scene { margin-top: 3rem; }
 .tick { width: 52px; height: 52px; margin-bottom: 1rem; }
 
-/* ── Closing track, voice agent panel, clock ── */
-.closing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 2rem 3rem; align-items: center; }
-.circuit { width: 100%; height: auto; overflow: visible; }
-.circuit path { fill: none; }
-.circuit__edge { stroke: var(--ink); stroke-width: 27; }
-.circuit__road { stroke: #fbfbfa; stroke-width: 24; }
-.circuit__centre { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 9 9; }
-.circuit__stop { stroke: var(--ink); stroke-width: 3; }
-.circuit text { font: 500 16px var(--body); fill: var(--ink); }
-.circuit__car { offset-distance: 0%; }
-.circuit__car rect { fill: var(--ink); }
-.circuit__car path { stroke: #fff; stroke-width: 2; }
+/* ── Closing wind tunnel, voice agent panel, clock ── */
+.closing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 35rem); gap: 2rem 3rem; align-items: center; }
+.tunnel { display: block; width: 100%; height: auto; }
+.tunnel path { fill: none; stroke-linecap: round; }
+.tunnel__wall { stroke: var(--ink); stroke-width: 3; }
+.tunnel__grille { stroke: var(--line-strong); stroke-width: 2; }
+.tunnel__belt { stroke: var(--line-strong); stroke-width: 3; stroke-dasharray: 26 24; }
+.tunnel__guide { stroke: var(--line); stroke-width: 1.5; }
+.tunnel__air { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 11 14; }
+.tunnel__wake { stroke: var(--note); stroke-width: 2; stroke-dasharray: 16 9; }
 .about__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: 2.5rem 4rem; align-items: center; }
 .voice { padding: 1.5rem 1.6rem; }
 .voice h2 { font-size: 1.3rem; }
@@ -256,23 +254,50 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .voice ol { list-style: none; margin: 0; padding: 0; }
 .voice li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--line); }
 .contact__side { display: grid; gap: 1.75rem; align-content: start; }
-.clock { display: flex; align-items: center; gap: 1.5rem; padding: 1.4rem 1.5rem; }
-.clock svg { flex: none; width: 116px; fill: none; stroke: var(--ink); stroke-width: 1.5; }
-.clock .clock__hour { stroke-width: 4; }
-.clock .clock__minute { stroke-width: 2.5; }
-.clock .clock__second { stroke-width: 1; }
-.clock .clock__pin { fill: var(--ink); }
+.clock { padding: 1.4rem 1.1rem 1.25rem; }
+.cluster { display: block; width: 100%; height: auto; }
+.cluster__edge { fill: var(--ink); stroke: var(--ink); stroke-width: 3; }
+.cluster text { font: 600 17px var(--display); fill: #fff; }
+.cluster .dial__name { font-size: 13px; letter-spacing: 0.08em; }
+.dial { fill: var(--ink); stroke: #fff; stroke-width: 1.5; }
+.dial__well { fill: #ecece9; stroke: var(--line-strong); stroke-width: 2; }
+.dial__bridge { fill: url(#cluster-metal); stroke: var(--ink); stroke-width: 1; }
+.dial__tick { stroke: rgb(255 255 255 / 0.6); stroke-width: 1.2; }
+.dial__tick.is-major { stroke: #fff; stroke-width: 3; }
+.dial__hub { fill: #fff; stroke: var(--ink); stroke-width: 3; }
+.gear__rim { fill: #8d8d89; stroke: var(--ink); stroke-width: 1; }
+.gear__spoke { stroke: var(--soft); stroke-width: 2.5; }
+.gear__jewel { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.cage__ring { fill: #fbfbfa; stroke: var(--ink); stroke-width: 2.5; }
+.cage__arm { fill: none; stroke: var(--ink); stroke-width: 3; }
+.cage__balance { fill: none; stroke: var(--line-strong); stroke-width: 3; }
+/* White with an ink edge, so the hands read over both the dark ring and the pale movement. */
+.needle { fill: #fff; stroke: var(--ink); stroke-width: 3; paint-order: stroke; stroke-linejoin: round; }
+.needle--second { stroke-width: 2; }
+.cluster__cutout { fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.clock__text { margin-top: 0.9rem; text-align: center; }
 .clock__time { font-size: 1.9rem; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.clock__time abbr { font-size: 0.6em; letter-spacing: 0.06em; text-decoration: none; }
 @media (max-width: 1000px) {
     .closing, .about__top { grid-template-columns: minmax(0, 1fr); }
-    .circuit, .voice { max-width: 27rem; }
+    .voice { max-width: 27rem; }
+    .tunnel { max-width: 35rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .circuit__car { animation: lap 11s linear infinite; }
+    .gear { animation: spin var(--turn) linear infinite var(--way); }
+    .balance { animation: swing 0.5s ease-in-out infinite alternate; }
+    .reveal[data-in] .needle { animation: sweep 1.5s var(--ease) 0.35s backwards; }
+    /* Offsets are whole multiples of the dash pattern, so each loop is seamless. */
+    .tunnel__air, .tunnel__wake { animation: blow var(--speed) linear infinite; }
+    .tunnel__belt { animation: belt 0.45s linear infinite; }
     .voice__wave i { animation: speak 1.3s ease-in-out calc(var(--i) * -170ms) infinite alternate; }
     .voice li svg { animation: turn 6s linear calc(var(--i) * 1.5s) infinite backwards; }
 }
-@keyframes lap { to { offset-distance: 100%; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes swing { from { transform: rotate(-70deg); } to { transform: rotate(70deg); } }
+@keyframes sweep { from { transform: rotate(-240deg); } }
+@keyframes blow { to { stroke-dashoffset: -25; } }
+@keyframes belt { to { stroke-dashoffset: -50; } }
 @keyframes speak { from { transform: scaleY(0.3); } }
 @keyframes turn { 0%, 22% { opacity: 1; transform: scale(1.2); } 30%, 95% { opacity: 0.45; transform: none; } }
 
