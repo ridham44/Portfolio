@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import { personalInfo } from '../data/resumeData';
 
@@ -94,250 +93,53 @@ export default function Contact() {
     };
 
     return (
-        <div className="page-container">
-            {/* Header */}
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} style={{ marginBottom: '3rem' }}>
-                <h1 className="section-title">
-                    Get In <span className="gradient-text">Touch</span>
-                </h1>
-                <p className="section-subtitle">Always open to exciting projects, collaborations, and meaningful conversations.</p>
-            </motion.div>
+        <div className="wrap page">
+            <header>
+                <h1>Contact</h1>
+                <p className="lead">Hiring, a project or a question: send a message and I’ll reply by email.</p>
+            </header>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-                {/* ── Contact info ── */}
-                <div>
-                    <motion.h2
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                        style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '1.25rem', color: 'var(--text-secondary)' }}
-                    >
-                        Contact Details
-                    </motion.h2>
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                        {contactItems.map(({ icon, label, value, href }, i) => {
-                            const Card = href ? motion.a : motion.div;
-                            const linkProps = href
-                                ? { href, target: href.startsWith('http') ? '_blank' : undefined, rel: 'noopener noreferrer' }
-                                : {};
-                            return (
-                                <Card
-                                    key={label}
-                                    {...linkProps}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: i * 0.08 }}
-                                    whileHover={{ x: 4 }}
-                                    className="glass"
-                                    style={{
-                                        padding: '1rem 1.25rem',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '1rem',
-                                        color: 'inherit',
-                                        textDecoration: 'none',
-                                        cursor: href ? 'pointer' : 'default',
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            width: 44,
-                                            height: 44,
-                                            borderRadius: '0.75rem',
-                                            flexShrink: 0,
-                                            background: 'var(--accent-light)',
-                                            color: 'var(--accent)',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'center',
-                                        }}
-                                    >
-                                        {icon}
-                                    </div>
-                                    <div style={{ overflow: 'hidden' }}>
-                                        <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600, marginBottom: 2 }}>
-                                            {label}
-                                        </p>
-                                        <p
-                                            style={{
-                                                fontSize: '0.9rem',
-                                                fontWeight: 500,
-                                                wordBreak: 'break-all',
-                                                color: href ? 'var(--accent)' : undefined,
-                                            }}
-                                        >
-                                            {value}
-                                        </p>
-                                    </div>
-                                </Card>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                {/* ── Contact form ── */}
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.15 }}
-                    className="glass"
-                    style={{ padding: '2rem' }}
-                >
-                    <h2 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '1.5rem' }}>Send a Message</h2>
-
+            <div className="contact">
+                <div className="sheet contact__form">
                     {status === 'sent' ? (
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            style={{ textAlign: 'center', padding: '2rem 0' }}
-                        >
-                            <div style={{ fontSize: '3rem', marginBottom: '0.75rem' }}>🎉</div>
-                            <p style={{ fontWeight: 700, fontSize: '1.1rem', marginBottom: '0.4rem' }}>Message Sent!</p>
-                            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
-                                Thanks for reaching out. I'll get back to you soon.
-                            </p>
-                            <button className="btn-outline" onClick={() => setStatus('idle')} style={{ fontSize: '0.85rem' }}>
-                                Send Another
-                            </button>
-                        </motion.div>
+                        <div role="status">
+                            <h2>Message sent</h2>
+                            <p>Thanks for reaching out. I’ll get back to you soon.</p>
+                            <button type="button" className="btn" onClick={() => setStatus('idle')}>Send another</button>
+                        </div>
                     ) : (
-                        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                                <div>
-                                    <label
-                                        style={{
-                                            display: 'block',
-                                            fontSize: '0.82rem',
-                                            fontWeight: 600,
-                                            color: 'var(--text-secondary)',
-                                            marginBottom: '0.4rem',
-                                        }}
-                                    >
-                                        Name
-                                    </label>
-                                    <input
-                                        className="form-input"
-                                        type="text"
-                                        name="name"
-                                        placeholder="Your name"
-                                        value={form.name}
-                                        onChange={handleChange}
-                                        required
-                                    />
-                                </div>
-                                <div>
-                                    <label
-                                        style={{
-                                            display: 'block',
-                                            fontSize: '0.82rem',
-                                            fontWeight: 600,
-                                            color: 'var(--text-secondary)',
-                                            marginBottom: '0.4rem',
-                                        }}
-                                    >
-                                        Email
-                                    </label>
-                                    <input
-                                        className="form-input"
-                                        type="email"
-                                        name="email"
-                                        placeholder="you@email.com"
-                                        value={form.email}
-                                        onChange={handleChange}
-                                        required
-                                    />
-                                </div>
+                        <form onSubmit={handleSubmit}>
+                            <h2>Send a message</h2>
+                            <div className="contact__pair">
+                                <label>Name<input type="text" name="name" autoComplete="name" value={form.name} onChange={handleChange} required /></label>
+                                <label>Email<input type="email" name="email" autoComplete="email" value={form.email} onChange={handleChange} required /></label>
                             </div>
-
-                            <div>
-                                <label
-                                    style={{
-                                        display: 'block',
-                                        fontSize: '0.82rem',
-                                        fontWeight: 600,
-                                        color: 'var(--text-secondary)',
-                                        marginBottom: '0.4rem',
-                                    }}
-                                >
-                                    Subject
-                                </label>
-                                <input
-                                    className="form-input"
-                                    type="text"
-                                    name="subject"
-                                    placeholder="What's this about?"
-                                    value={form.subject}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-
-                            <div>
-                                <label
-                                    style={{
-                                        display: 'block',
-                                        fontSize: '0.82rem',
-                                        fontWeight: 600,
-                                        color: 'var(--text-secondary)',
-                                        marginBottom: '0.4rem',
-                                    }}
-                                >
-                                    Message
-                                </label>
-                                <textarea
-                                    className="form-input"
-                                    name="message"
-                                    placeholder="Your message..."
-                                    rows={5}
-                                    value={form.message}
-                                    onChange={handleChange}
-                                    required
-                                    style={{ resize: 'vertical' }}
-                                />
-                            </div>
-
+                            <label>Subject<input type="text" name="subject" value={form.subject} onChange={handleChange} required /></label>
+                            <label>Message<textarea name="message" rows={6} value={form.message} onChange={handleChange} required /></label>
                             {status === 'error' && (
-                                <p style={{ color: '#f87171', fontSize: '0.85rem', textAlign: 'center' }}>
-                                    Something went wrong. Please try again.
+                                <p className="contact__error" role="alert">
+                                    Your message wasn’t sent. Try again, or email me at {personalInfo.email}.
                                 </p>
                             )}
-                            <button
-                                type="submit"
-                                className="btn-accent"
-                                disabled={status === 'sending'}
-                                style={{ justifyContent: 'center', marginTop: '0.25rem', opacity: status === 'sending' ? 0.7 : 1 }}
-                            >
-                                {status === 'sending' ? (
-                                    <>
-                                        <svg
-                                            width="16"
-                                            height="16"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="2.5"
-                                            style={{ animation: 'spin 1s linear infinite' }}
-                                        >
-                                            <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                                        </svg>
-                                        Sending…
-                                    </>
-                                ) : (
-                                    <>
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                            <line x1="22" y1="2" x2="11" y2="13" />
-                                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                                        </svg>
-                                        Send Message
-                                    </>
-                                )}
+                            <button type="submit" className="btn btn--solid" disabled={status === 'sending'}>
+                                {status === 'sending' ? 'Sending…' : 'Send message'}
                             </button>
-                            <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
                         </form>
                     )}
-                </motion.div>
+                </div>
+
+                <dl className="titleblock">
+                    {contactItems.map(({ icon, label, value, href }) => (
+                        <div key={label}>
+                            <dt>{icon}{label}</dt>
+                            <dd>
+                                {href ? (
+                                    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{value}</a>
+                                ) : value}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
         </div>
     );
