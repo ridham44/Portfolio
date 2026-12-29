@@ -8,6 +8,7 @@ import SkillIcon from '../components/SkillIcon';
 import webearlLogo from '../assets/webearl logo.png';
 import chplLogo from '../assets/chpl logo.png';
 import ljLogo from '../assets/Lj unvi logo.png';
+import bestSchoolLogo from '../assets/best-high-school.webp';
 import work24Logo from '../assets/worktwofour_logo.jpg';
 import artOPrintLogo from '../assets/art o print.jpg';
 
@@ -15,6 +16,7 @@ const LOGOS = {
     'WebEarl Technologies': webearlLogo,
     'Communities Heritage Limited (CHL Group)': chplLogo,
     'LJ Institute of Engineering and Technology, LJ University': ljLogo,
+    'Best High School, Ahmedabad': bestSchoolLogo,
     Work24: work24Logo,
     'Art O Print': artOPrintLogo,
 };
@@ -72,7 +74,7 @@ export default function About() {
                     <Reveal key={edu.degree} className="sheet edu">
                         <Logo name={edu.institution} />
                         <div><h3>{edu.degree}</h3><p>{edu.institution}</p><p className="note">{edu.period}</p></div>
-                        <p className="edu__gpa"><strong>{edu.gpa.split(' ')[0]}</strong> CGPA out of 10</p>
+                        {edu.gpa && <p className="edu__gpa"><strong>{edu.gpa.split(' ')[0]}</strong> CGPA out of 10</p>}
                     </Reveal>
                 ))}
             </section>

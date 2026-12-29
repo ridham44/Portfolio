@@ -38,7 +38,7 @@ const lookUp = (query) => {
 const PROFILE = `Name: ${personalInfo.name}. Location: ${personalInfo.location}. Email: ${personalInfo.email}.
 Summary: ${personalInfo.bio}
 Jobs, newest first: ${experience.map((j) => `${j.title} at ${j.company} (${j.period})`).join('; ')}.
-Education: ${education.map((e) => `${e.degree}, ${e.institution}, ${e.period}, CGPA ${e.gpa}`).join('; ')}.
+Education: ${education.map((e) => `${e.degree}, ${e.institution}, ${e.period}${e.gpa ? `, CGPA ${e.gpa}` : ''}`).join('; ')}.
 Skills: ${skillGroups.map((g) => g.skills.join(', ')).join(', ')}.
 Certificates: ${certificateList.map((c) => `${c.name} (${c.issuer})`).join('; ')}.
 Projects, most important first: ${projects.map((p) => `${p.title} [${p.tags.filter((t) => ['AI', 'Voice AI', 'RAG', 'ML', 'NLP'].includes(t)).join(', ') || 'Web'}]`).join('; ')}.`;

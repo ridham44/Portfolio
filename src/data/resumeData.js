@@ -17,6 +17,11 @@ export const education = [
         period: '2022 – 2026',
         gpa: '7.98 / 10',
     },
+    {
+        degree: 'School Education',
+        institution: 'Best High School, Ahmedabad',
+        period: '2010 – 2022',
+    },
 ];
 
 export const experience = [
