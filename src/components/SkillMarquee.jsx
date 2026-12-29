@@ -30,7 +30,7 @@ export default function SkillMarquee() {
       <div style={{
         display: 'flex',
         width: 'max-content',
-        animation: 'skillScroll 28s linear infinite',
+        animation: 'skillScroll 45s linear infinite',
         willChange: 'transform',
       }}>
         {items.map((skill, i) => (

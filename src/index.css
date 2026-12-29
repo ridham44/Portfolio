@@ -345,6 +345,10 @@ a {
     border-color: transparent;
     box-shadow: 0 4px 14px var(--accent-glow);
 }
+.filter-btn:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
 
 /* ════════════════════════════════════════════
    BACKGROUND ORBS
