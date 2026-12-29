@@ -236,23 +236,55 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .notfound .scene { margin-top: 3rem; }
 .tick { width: 52px; height: 52px; margin-bottom: 1rem; }
 
-/* ── Closing wind tunnel, voice agent panel, clock ── */
+/* ── Closing build gauge, voice agent panel, clock ── */
 .closing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 35rem); gap: 2rem 3rem; align-items: center; }
-.tunnel { display: block; width: 100%; height: auto; }
-.tunnel path { fill: none; stroke-linecap: round; }
-.tunnel__wall { stroke: var(--ink); stroke-width: 3; }
-.tunnel__grille { stroke: var(--line-strong); stroke-width: 2; }
-.tunnel__belt { stroke: var(--line-strong); stroke-width: 3; stroke-dasharray: 26 24; }
-.tunnel__guide { stroke: var(--line); stroke-width: 1.5; }
-.tunnel__air { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 11 14; }
-.tunnel__wake { stroke: var(--note); stroke-width: 2; stroke-dasharray: 16 9; }
-.about__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: 2.5rem 4rem; align-items: center; }
+/* The finished car is the resting state; the loop below only runs when motion is allowed. */
+.build { --t: 14s; display: block; width: 100%; height: auto; }
+.build text { font: 600 34px var(--display); letter-spacing: 0.05em; fill: #fff; }
+.build__ring { fill: none; stroke: var(--ink); stroke-width: 88; }
+.build__progress { fill: none; stroke: var(--ink); stroke-width: 5; }
+.build__needle .needle { fill: var(--ink); stroke: #fff; animation: none !important; }
+.build__floor { stroke: var(--ink); stroke-width: 3; }
+.build__sketch { fill: none; stroke: var(--soft); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; opacity: 0; }
+.build__plan { opacity: 0; }
+.build__plan path, .build__plan circle { fill: none; stroke: var(--ink); stroke-width: 2; }
+.build__plan .is-dash { stroke: var(--line-strong); stroke-dasharray: 9 7; }
+.build__plan text { font-size: 31px; letter-spacing: 0; fill: var(--ink); }
+.build__scan { stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.build__speed { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 70 130; opacity: 0; }
+.about__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 2.5rem 4rem; align-items: start; }
 .voice { padding: 1.5rem 1.6rem; }
 .voice h2 { font-size: 1.3rem; }
-.voice__wave { display: flex; align-items: center; justify-content: space-between; height: 60px; margin: 1.1rem 0; }
-.voice__wave i { width: 4px; background: var(--ink); }
-.voice ol { list-style: none; margin: 0; padding: 0; }
-.voice li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.voice__wave { display: flex; align-items: center; justify-content: space-between; height: 44px; margin: 0.9rem 0; }
+.voice__wave i { width: 4px; background: var(--ink); transform: scaleY(0.35); transition: transform 0.4s var(--ease); }
+.voice__wave.is-live i { transform: none; }
+.voice__steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0; padding: 0 0 0.9rem; list-style: none; border-bottom: 1px solid var(--line); }
+.voice__steps li { display: grid; gap: 0.35rem; align-content: start; justify-items: center; font-size: 0.8rem; line-height: 1.25; text-align: center; color: var(--note); transition: color 0.2s; }
+.voice__steps svg { box-sizing: content-box; padding: 7px; border: 1px solid var(--line); transition: background-color 0.2s, color 0.2s; }
+.voice__steps .is-on { color: var(--ink); font-weight: 600; }
+.voice__steps .is-on svg { background: var(--ink); border-color: var(--ink); color: #fff; }
+.voice__log { display: flex; flex-direction: column; gap: 0.6rem; height: 11.5rem; padding: 0.9rem 0; overflow-y: auto; overscroll-behavior: contain; }
+.voice__ideas { display: grid; gap: 0.5rem; justify-items: start; margin-block: auto; }
+.voice__ideas button { padding: 0.4rem 0.75rem; border: 1px solid var(--line); background: rgb(255 255 255 / 0.5); font-size: 0.95rem; text-align: left; transition: border-color 0.2s; }
+.voice__ideas button:hover { border-color: var(--ink); }
+.voice__msg { display: flex; gap: 0.35rem; align-items: end; max-width: 92%; font-size: 0.98rem; line-height: 1.45; overflow-wrap: anywhere; }
+.voice__msg p { padding: 0.5rem 0.8rem; border: 1px solid var(--line); background: rgb(255 255 255 / 0.7); }
+.voice__msg--user { align-self: end; }
+.voice__msg--user p { background: var(--ink); border-color: var(--ink); color: #fff; }
+.voice__msg button { flex: none; display: grid; place-items: center; width: 32px; height: 32px; color: var(--note); }
+.voice__msg button:hover { color: var(--ink); }
+.voice__dots { gap: 5px; padding: 0.6rem 0.2rem; }
+.voice__dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.voice__problem { margin-bottom: 0.75rem; padding: 0.55rem 0.8rem; border-left: 3px solid var(--ink); background: var(--bg); font-size: 0.95rem; }
+.voice__problem a { text-decoration: underline; text-underline-offset: 0.2em; }
+.voice__form { display: flex; border: 1px solid var(--line-strong); background: var(--bg); }
+.voice__form:focus-within { outline: 2px solid var(--ink); outline-offset: -1px; }
+.voice__form input { flex: 1; min-width: 0; padding: 0.6rem 0.8rem; background: none; border: 0; outline: 0; }
+.voice__form button { flex: none; display: grid; place-items: center; width: 46px; min-height: 46px; transition: background-color 0.2s, color 0.2s; }
+.voice__form button:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
+.voice__form .voice__send, .voice__form .is-on { background: var(--ink); color: #fff; }
+.voice__form button:disabled { opacity: 0.4; cursor: default; }
+.voice__note { margin-top: 0.7rem; font-size: 0.82rem; line-height: 1.4; color: var(--note); }
 .contact__side { display: grid; gap: 1.75rem; align-content: start; }
 .clock { padding: 1.4rem 1.1rem 1.25rem; }
 .cluster { display: block; width: 100%; height: auto; }
@@ -281,25 +313,62 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 1000px) {
     .closing, .about__top { grid-template-columns: minmax(0, 1fr); }
     .voice { max-width: 27rem; }
-    .tunnel { max-width: 35rem; }
+    .build { max-width: 35rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
     .gear { animation: spin var(--turn) linear infinite var(--way); }
     .balance { animation: swing 0.5s ease-in-out infinite alternate; }
     .reveal[data-in] .needle { animation: sweep 1.5s var(--ease) 0.35s backwards; }
-    /* Offsets are whole multiples of the dash pattern, so each loop is seamless. */
-    .tunnel__air, .tunnel__wake { animation: blow var(--speed) linear infinite; }
-    .tunnel__belt { animation: belt 0.45s linear infinite; }
-    .voice__wave i { animation: speak 1.3s ease-in-out calc(var(--i) * -170ms) infinite alternate; }
-    .voice li svg { animation: turn 6s linear calc(var(--i) * 1.5s) infinite backwards; }
+    /* One 14s loop in four equal stages: idea, design, build, launch. It starts when scrolled into view. */
+    .reveal[data-in] :is(.build__needle, .build__progress, .build__sketch, .build__plan, .build__gears, .build__scan, .build__ink, .build__wheel, .build__car, .build__speed) { animation: var(--t) linear infinite both; }
+    .reveal[data-in] .build__needle { animation-name: build-needle; }
+    .reveal[data-in] .build__progress { animation-name: build-progress; }
+    .reveal[data-in] .build__sketch { animation-name: build-sketch; }
+    .reveal[data-in] .build__plan { animation-name: build-plan; }
+    .reveal[data-in] .build__gears { animation-name: build-gears; }
+    .reveal[data-in] .build__scan { animation-name: build-scan; }
+    .reveal[data-in] .build__ink { animation-name: build-ink; }
+    .reveal[data-in] .build__wheel { animation-name: build-wheel; }
+    .reveal[data-in] .build__car { animation-name: build-drive; }
+    .reveal[data-in] .build__speed { animation: build-speed var(--t) linear infinite both, build-rush 0.35s linear infinite; }
+    .build__stage { opacity: 0.4; animation: build-stage var(--t) linear calc(var(--i) * var(--t) / 4) infinite; }
+    .reveal:not([data-in]) .build__stage { animation: none; }
+    .voice__wave.is-live i { animation: speak 1.3s ease-in-out calc(var(--i) * -170ms) infinite alternate; }
+    .voice__msg { animation: rise 0.35s var(--ease) backwards; }
+    .voice__dots i { animation: dot 0.9s ease-in-out infinite alternate; }
+    .voice__dots i:nth-child(2) { animation-delay: 0.2s; }
+    .voice__dots i:nth-child(3) { animation-delay: 0.4s; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes swing { from { transform: rotate(-70deg); } to { transform: rotate(70deg); } }
 @keyframes sweep { from { transform: rotate(-240deg); } }
-@keyframes blow { to { stroke-dashoffset: -25; } }
-@keyframes belt { to { stroke-dashoffset: -50; } }
+@keyframes build-stage { 0%, 24.5% { opacity: 1; } 26%, 98.5% { opacity: 0.4; } }
+@keyframes build-needle {
+    0% { transform: rotate(-90deg); animation-timing-function: var(--ease); }
+    5%, 25% { transform: rotate(-67.5deg); animation-timing-function: var(--ease); }
+    30%, 50% { transform: rotate(-22.5deg); animation-timing-function: var(--ease); }
+    55%, 75% { transform: rotate(22.5deg); animation-timing-function: var(--ease); }
+    80% { transform: rotate(67.5deg); } 82% { transform: rotate(74deg); } 84% { transform: rotate(68deg); } 86% { transform: rotate(82deg); }
+    94% { transform: rotate(86deg); animation-timing-function: ease-in-out; }
+    100% { transform: rotate(-90deg); }
+}
+@keyframes build-progress { from { stroke-dashoffset: 1; } 90%, to { stroke-dashoffset: 0; } }
+@keyframes build-sketch { 0%, 2% { stroke-dashoffset: 1; opacity: 1; } 21%, 62% { stroke-dashoffset: 0; opacity: 1; } 70%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes build-plan { 0%, 26% { opacity: 0; } 30%, 47% { opacity: 1; } 51%, 100% { opacity: 0; } }
+@keyframes build-gears { 0%, 49% { opacity: 0; } 54%, 76% { opacity: 1; } 81%, 100% { opacity: 0; } }
+@keyframes build-scan { 0%, 51% { opacity: 0; transform: none; } 52% { opacity: 1; transform: none; } 67% { opacity: 1; transform: translateX(620px); } 68%, 100% { opacity: 0; transform: translateX(620px); } }
+@keyframes build-ink { 0%, 52% { clip-path: inset(0 100% 0 0); } 67%, 100% { clip-path: inset(0); } }
+@keyframes build-wheel {
+    0%, 58% { transform: translateX(800px) rotate(1080deg); opacity: 0; animation-timing-function: var(--ease); }
+    60% { opacity: 1; }
+    71%, 77% { transform: none; opacity: 1; animation-timing-function: ease-in; }
+    100% { transform: rotate(-5400deg); }
+}
+@keyframes build-drive { 0%, 83% { transform: none; animation-timing-function: ease-out; } 86% { transform: translateX(14px); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); } 95%, 100% { transform: translateX(-1000px); } }
+@keyframes build-speed { 0%, 79% { opacity: 0; } 85%, 93% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes build-rush { to { stroke-dashoffset: -200; } }
 @keyframes speak { from { transform: scaleY(0.3); } }
-@keyframes turn { 0%, 22% { opacity: 1; transform: scale(1.2); } 30%, 95% { opacity: 0.45; transform: none; } }
+@keyframes dot { from { opacity: 0.2; } }
 
 /* ── Motion ── everything here is off for visitors who ask for reduced motion ── */
 @media (prefers-reduced-motion: no-preference) {

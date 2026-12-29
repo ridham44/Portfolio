@@ -3,7 +3,7 @@ import { education, experience, personalInfo, skillGroups } from '../data/resume
 import { certificates } from '../data/certificate';
 import { issuerLogos } from '../data/issuerLogos';
 import Reveal from '../components/Reveal';
-import VoiceLoop from '../components/VoiceLoop';
+import AskMe from '../components/AskMe';
 import SkillIcon from '../components/SkillIcon';
 import webearlLogo from '../assets/webearl logo.png';
 import chplLogo from '../assets/chpl logo.png';
@@ -35,7 +35,7 @@ export default function About() {
                     <h1>About me</h1>
                     <p className="lead">{personalInfo.bio}</p>
                 </Reveal>
-                <Reveal as="aside" className="sheet voice" delay={150}><VoiceLoop /></Reveal>
+                <Reveal as="aside" className="sheet voice" delay={150} aria-label="Ask my AI about me"><AskMe /></Reveal>
             </div>
 
             <section className="section">

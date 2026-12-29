@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Download } from 'lucide-react'
 import { personalInfo, experience, projects } from '../data/resumeData'
-import WindTunnel from '../components/WindTunnel'
+import BuildGauge from '../components/BuildGauge'
 import Reveal from '../components/Reveal'
 import Scene from '../components/Scene'
 import ProjectSheet from '../components/ProjectSheet'
@@ -70,7 +70,7 @@ export default function Home() {
             <p>Tell me what you need and I’ll get back to you by email.</p>
             <Link to="/contact" className="btn btn--solid">Get in touch <ArrowRight size={17} /></Link>
           </div>
-          <WindTunnel />
+          <BuildGauge />
         </Reveal>
       </section>
     </>
