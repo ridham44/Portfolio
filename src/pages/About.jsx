@@ -1,8 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import { education, experience, personalInfo, skillGroups } from '../data/resumeData';
 import { certificates } from '../data/certificate';
+import { issuerLogos } from '../data/issuerLogos';
 import SkillIcon from '../components/SkillIcon';
-import photo from '../assets/Myprofileimg.jpg';
 import webearlLogo from '../assets/webearl logo.png';
 import chplLogo from '../assets/chpl logo.png';
 import ljLogo from '../assets/Lj unvi logo.png';
@@ -28,12 +28,9 @@ function Point({ text }) {
 export default function About() {
     return (
         <div className="wrap page">
-            <header className="intro">
-                <div>
-                    <h1>About me</h1>
-                    <p className="lead">{personalInfo.bio}</p>
-                </div>
-                <div className="sheet intro__photo"><img src={photo} alt="Ridham Patel" /></div>
+            <header>
+                <h1>About me</h1>
+                <p className="lead">{personalInfo.bio}</p>
             </header>
 
             <section className="section">
@@ -81,7 +78,8 @@ export default function About() {
                     {certificates.map((c) => (
                         <li key={c.name}>
                             <a href={c.link} target="_blank" rel="noopener noreferrer">
-                                <span><strong>{c.name}</strong><span>{c.issuer}</span></span>
+                                <img src={issuerLogos[c.issuer]} alt="" width="64" height="44" loading="lazy" />
+                                <span className="certs__text"><strong>{c.name}</strong><span>{c.issuer}</span></span>
                                 <ArrowUpRight size={18} aria-hidden="true" />
                             </a>
                         </li>

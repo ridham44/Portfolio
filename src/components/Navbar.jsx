@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
-import { Menu, Moon, Sun, X } from 'lucide-react'
-import { useTheme } from '../context/useTheme'
+import { Menu, X } from 'lucide-react'
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -11,9 +10,7 @@ const navLinks = [
 ]
 
 export default function Navbar() {
-  const { theme, setTheme } = useTheme()
   const [open, setOpen] = useState(false)
-  const next = theme === 'dark' ? 'light' : 'dark'
 
   return (
     <header className="nav">
@@ -26,9 +23,6 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <button type="button" className="icon-btn" aria-label={`Switch to ${next} theme`} onClick={() => setTheme(next)}>
-          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
         <button
           type="button" className="icon-btn nav__menu"
           aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="site-nav"

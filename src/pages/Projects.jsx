@@ -29,6 +29,8 @@ export default function Projects() {
                 <p className="lead">AI products, full-stack platforms and websites. The main ones come first.</p>
             </header>
 
+            <GithubSection />
+
             <div className="filters" role="group" aria-label="Filter projects">
                 {filterTags.map((tag) => (
                     <button key={tag} type="button" aria-pressed={activeFilter === tag} onClick={() => changeFilter(tag)}>{tag}</button>
@@ -48,8 +50,6 @@ export default function Projects() {
                     <button type="button" disabled={page === pageCount} onClick={() => changePage(page + 1)}>Next</button>
                 </nav>
             )}
-
-            <GithubSection />
         </div>
     );
 }

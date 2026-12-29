@@ -2,12 +2,10 @@ import { useEffect, useState } from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
 import { ArrowUpRight } from 'lucide-react';
 import { personalInfo } from '../data/resumeData';
-import { useTheme } from '../context/useTheme';
 
 const USER = 'ridham44';
 const calendarTheme = {
     light: ['#e7e7e3', '#bcbcb7', '#888884', '#4c4c4a', '#111111'],
-    dark: ['#1f1f21', '#48484b', '#7b7b7e', '#b5b5b5', '#f2f2f0'],
 };
 
 const getJson = async (url) => {
@@ -27,7 +25,6 @@ const topLanguages = (repos) => {
 };
 
 export default function GithubSection() {
-    const { theme } = useTheme();
     const [repos, setRepos] = useState([]);
     const [commits, setCommits] = useState(0);
 
@@ -54,7 +51,7 @@ export default function GithubSection() {
                 <a className="text-link" href={personalInfo.github} target="_blank" rel="noopener noreferrer">View my profile <ArrowUpRight size={16} /></a>
             </div>
             <div className="sheet github__calendar">
-                <GitHubCalendar username={USER} colorScheme={theme} theme={calendarTheme} />
+                <GitHubCalendar username={USER} colorScheme="light" theme={calendarTheme} />
             </div>
             {repos.length > 0 && (
                 <div className="github__row">

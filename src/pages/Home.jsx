@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Download } from 'lucide-react'
 import { personalInfo, experience, projects } from '../data/resumeData'
-import { projectImages } from '../data/projectImages'
 import ProjectSheet from '../components/ProjectSheet'
 import SkillIcon from '../components/SkillIcon'
+import portrait from '../assets/portrait.webp'
 import resumePdf from '../assets/RidhamPatelResume.pdf'
 
 const stack = ['Python', 'React', 'Next.js', 'Node.js', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Docker']
 const iconFor = { MongoDB: 'NoSQL' }
-const selected = projects.filter((p) => projectImages[p.id]).slice(0, 3)
+const selected = projects.slice(0, 3)
 
 export default function Home() {
   const job = experience[0]
@@ -29,6 +29,7 @@ export default function Home() {
             <Link to="/projects" className="btn btn--solid">See projects <ArrowRight size={17} /></Link>
             <a href={resumePdf} download="Ridham-Patel-Resume.pdf" className="btn">Download CV <Download size={17} /></a>
           </div>
+          <div className="sheet hero__photo"><img src={portrait} alt="Ridham Patel" width="450" height="562" /></div>
           <pre className="hero__code" aria-hidden="true">{`while (learning) {
   build();
   improve();

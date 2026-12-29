@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Plus, Minus } from 'lucide-react';
-import { projectImages } from '../data/projectImages';
+import { projectLogos } from '../data/projectLogos';
 
 const splitTitle = (title) => {
     const [name, ...rest] = title.split(' — ');
@@ -11,14 +11,14 @@ const splitTitle = (title) => {
 export default function ProjectSheet({ project, number }) {
     const [open, setOpen] = useState(false);
     const { name, kind } = splitTitle(project.title);
-    const image = projectImages[project.id];
+    const logo = projectLogos[project.id];
     const detailsId = `project-${project.id}-details`;
 
     return (
         <article className="sheet project">
             <div className="project__figure">
-                {image ? (
-                    <img src={image} alt={`${name} home page`} width="960" height="600" loading="lazy" />
+                {logo ? (
+                    <img src={logo} alt={`${name} logo`} width="640" height="400" loading="lazy" />
                 ) : (
                     <div className="project__plan" aria-hidden="true"><span>{name}</span></div>
                 )}
