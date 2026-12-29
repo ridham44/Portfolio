@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, AudioLines, BookOpenText, Captions, Mic, Square, Volume2 } from 'lucide-react';
+import femaleVoice from './femaleVoice';
 
 const Recognition = window.SpeechRecognition ?? window.webkitSpeechRecognition;
 const canSpeak = 'speechSynthesis' in window;
@@ -39,6 +40,9 @@ export default function AskMe() {
     const request = useRef(null);
     const speech = useRef(0);
 
+    // Chrome loads its voices in the background, so ask early to have them ready for the first answer.
+    useEffect(() => { if (canSpeak) window.speechSynthesis.getVoices(); }, []);
+
     useEffect(() => () => {
         recognition.current?.abort();
         request.current?.abort();
@@ -62,8 +66,7 @@ export default function AskMe() {
         if (!canSpeak) return setStage('idle');
         hush();
         const run = speech.current;
-        const voices = window.speechSynthesis.getVoices();
-        const voice = voices.find((v) => v.lang === 'en-IN') ?? voices.find((v) => v.lang.startsWith('en'));
+        const voice = femaleVoice(window.speechSynthesis.getVoices());
         // One sentence at a time: Chrome cuts off long passages.
         const sentences = text.match(/.+?(?:[.!?](?=\s|$)|$)/g) ?? [text];
         setStage('speaking');
@@ -71,6 +74,7 @@ export default function AskMe() {
             const utterance = new SpeechSynthesisUtterance(sentence.trim());
             utterance.lang = voice?.lang ?? 'en-IN';
             if (voice) utterance.voice = voice;
+            else utterance.pitch = 1.3; // Unknown device voice: a higher pitch is the closest we can get.
             const finish = () => { if (run === speech.current) setStage('idle'); };
             utterance.onerror = finish;
             if (i === sentences.length - 1) utterance.onend = finish;

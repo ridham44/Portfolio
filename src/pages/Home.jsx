@@ -39,7 +39,7 @@ export default function Home() {
           <div className="hero__side">
             <picture className="sheet hero__photo">
               <source media="(max-width: 720px)" srcSet={portrait} />
-              <img src={portraitTall} alt="Ridham Patel" width="400" height="600" />
+              <img src={portraitTall} alt="Ridham Patel" width="480" height="600" />
             </picture>
             <pre className="hero__code" aria-hidden="true">{`while (learning) {
   build();

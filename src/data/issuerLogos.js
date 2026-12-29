@@ -8,6 +8,9 @@ import penn from '../assets/issuers/penn.svg';
 import learnQuest from '../assets/issuers/learnquest.webp';
 import yale from '../assets/issuers/yale.webp';
 
+// Logos with more than one tone: these turn grey at rest, where the others turn solid black.
+export const tonalIssuers = new Set(['University of Pennsylvania', 'Learn Quest']);
+
 // Keyed by the issuer names used in certificate.js.
 export const issuerLogos = {
     IBM: ibm,

@@ -109,14 +109,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero__side { position: absolute; top: clamp(1.75rem, 5vh, 3.5rem); right: 1.5rem; display: flex; gap: 2rem; align-items: flex-start; }
 .hero__code { padding-left: 1.1rem; border-left: 1px solid var(--line-strong); font: 400 0.9rem/1.55 var(--mono); color: var(--note); }
 /* Shorter screens get a smaller photo, so it stays clear of the car. */
-.hero__photo { display: block; width: clamp(140px, 27vh, 190px); padding: 5px; }
+.hero__photo { display: block; width: clamp(160px, 31vh, 220px); padding: 5px; }
 .hero__line > span { display: inline-block; white-space: pre; }
-.hero__photo img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
+.hero__photo img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); transition: filter 0.45s; }
+.hero__photo:hover img { filter: none; }
+@media (max-width: 900px) { .hero__photo { width: 150px; } }
 .hero .scene { position: absolute; inset: auto 0 0; }
 
 /* ── Tech strip ── */
 .stack ul { display: grid; grid-template-columns: repeat(8, 1fr); padding-block: 2rem; margin-top: 2.5rem; }
 .stack li { display: grid; justify-items: center; gap: 0.6rem; font: 400 0.9rem var(--mono); }
+.skill-icon { transition: color 0.3s, transform 0.3s var(--ease); }
+li:hover > .skill-icon { color: var(--brand, var(--ink)); transform: translateY(-3px) scale(1.12); }
 .stack li + li { border-left: 1px solid var(--line); }
 
 /* ── Projects ── */
@@ -186,7 +190,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .timeline__when { padding-top: 0.15rem; }
 .timeline__head { display: flex; gap: 0.9rem; align-items: center; }
 .timeline__head p { color: var(--soft); }
-.logo { width: 48px; height: 48px; object-fit: contain; padding: 5px; background: #fff; border: 1px solid var(--line); filter: grayscale(1); flex-shrink: 0; }
+.logo { width: 48px; height: 48px; object-fit: contain; padding: 5px; background: #fff; border: 1px solid var(--line); filter: grayscale(1); transition: filter 0.35s; flex-shrink: 0; }
+:is(.timeline > li, .edu):hover .logo { filter: none; }
 .points { margin-top: 1rem; max-width: 46rem; display: grid; gap: 0.7rem; color: var(--soft); }
 .points strong { font-weight: 600; color: var(--ink); }
 .skills { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1.5rem 3.5rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
@@ -200,10 +205,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .certs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; margin-top: 1.5rem; border-top: 1px solid var(--line); }
 .certs li { border-bottom: 1px solid var(--line); }
 .certs a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; padding-block: 0.95rem; }
-.certs img { flex-shrink: 0; width: 64px; height: 44px; padding: 6px; object-fit: contain; background: #fff; border: 1px solid var(--line); filter: grayscale(1); }
+.certs__logo { flex-shrink: 0; width: 64px; height: 44px; padding: 6px; background: #fff; border: 1px solid var(--line); }
+.certs img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0); transition: filter 0.35s; }
+.certs .is-tonal img { filter: grayscale(1); }
+.certs a:is(:hover, :focus-visible) img { filter: none; }
 .certs__text { flex: 1; }
 .certs a strong { display: block; font-weight: 500; line-height: 1.35; }
-.certs a span span { color: var(--note); font-size: 0.95rem; }
+.certs__text > span { color: var(--note); font-size: 0.95rem; }
 .certs a svg { flex-shrink: 0; }
 .certs a:hover strong { text-decoration: underline; text-underline-offset: 0.25em; }
 

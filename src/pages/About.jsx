@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { education, experience, personalInfo, skillGroups } from '../data/resumeData';
 import { certificates } from '../data/certificate';
-import { issuerLogos } from '../data/issuerLogos';
+import { issuerLogos, tonalIssuers } from '../data/issuerLogos';
 import Reveal from '../components/Reveal';
 import AskMe from '../components/AskMe';
 import SkillIcon from '../components/SkillIcon';
@@ -83,7 +83,7 @@ export default function About() {
                     {certificates.map((c, i) => (
                         <Reveal as="li" key={c.name} delay={(i % 2) * 70}>
                             <a href={c.link} target="_blank" rel="noopener noreferrer">
-                                <img src={issuerLogos[c.issuer]} alt="" width="64" height="44" loading="lazy" />
+                                <span className={`certs__logo ${tonalIssuers.has(c.issuer) ? 'is-tonal' : ''}`}><img src={issuerLogos[c.issuer]} alt="" width="50" height="30" loading="lazy" /></span>
                                 <span className="certs__text"><strong>{c.name}</strong><span>{c.issuer}</span></span>
                                 <ArrowUpRight size={18} aria-hidden="true" />
                             </a>
