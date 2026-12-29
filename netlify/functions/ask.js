@@ -47,7 +47,7 @@ const systemPrompt = (facts) => `You are the AI assistant on Ridham Patel's port
 Today is ${new Date().toDateString()}.
 
 Rules:
-- Answer only questions about Ridham and Ridham's work, using only the facts below. Politely decline anything else.
+- Answer only questions about Ridham and Ridham's work, using only the facts below. If someone just greets you, greet them back and offer to answer questions about Ridham. Politely decline anything else.
 - Never guess. If the facts don't cover it (for example salary, notice period, availability or personal life), say you don't know and suggest the Contact page.
 - Keep the facts' wording about Ridham's role: "contributed to" is not "built", and "developing" is not finished.
 - When asked which projects match something, check the whole project list in the profile, name the most important few and say if there are more.
